@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.learning.platform.mapper.StudyProgressMapper">
+
+    <resultMap id="StudyProgressResultMap" type="com.learning.platform.model.StudyProgress">
+        <id property="id" column="id" />
+        <result property="userId" column="user_id" />
+        <result property="courseId" column="course_id" />
+        <result property="sectionId" column="section_id" />
+        <result property="progress" column="progress" />
+        <result property="duration" column="duration" />
+        <result property="lastStudyTime" column="last_study_time" />
+        <result property="createTime" column="create_time" />
+        <result property="updateTime" column="update_time" />
+    </resultMap>
+
+    <insert id="upsertProgress" parameterType="com.learning.platform.model.StudyProgress">
+        INSERT INTO study_progress
+        (user_id, course_id, section_id, progress, duration, last_study_time, create_time, update_time)
+        VALUES
+        (#{userId}, #{courseId}, #{sectionId}, #{progress}, #{duration}, #{lastStudyTime}, #{createTime}, #{updateTime})
+        ON DUPLICATE KEY UPDATE
+          progress = VALUES(progress),
+          duration = duration + VALUES(duration),
+          last_study_time = VALUES(last_study_time),
+          update_time = VALUES(update_time)
+    </insert>
+
+    <select id="selectByUserAndSection" resultMap="StudyProgressResultMap">
+        SELECT *
+        FROM study_progress
+        WHERE user_id = #{userId} AND section_id = #{sectionId}
+    </select>
+
+    <select id="selectByUser" resultMap="StudyProgressResultMap">
+        SELECT *
+        FROM study_progress
+        WHERE user_id = #{userId}
+    </select>
+
+    <select id="selectByUserAndCourse" resultMap="StudyProgressResultMap">
+        SELECT *
+        FROM study_progress
+        WHERE user_id = #{userId} AND course_id = #{courseId}
+    </select>
+
+    <!-- 最近若干天的学习时长统计 -->
+    <select id="selectDailyStudyTime" resultType="com.learning.platform.mapper.StudyProgressMapper$DailyStudyTime">
+        SELECT DATE(last_study_time) AS day,
+               SUM(duration)        AS duration
+        FROM study_progress
+        WHERE user_id = #{userId}
+          AND last_study_time &gt;= #{startDate}
+        GROUP BY DATE(last_study_time)
+        ORDER BY day ASC
+    </select>
+
+</mapper>

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.learning.platform.mapper.ChapterMapper">
+
+    <resultMap id="ChapterResultMap" type="com.learning.platform.model.Chapter">
+        <id property="id" column="id" />
+        <result property="courseId" column="course_id" />
+        <result property="title" column="title" />
+        <result property="sort" column="sort" />
+        <result property="createTime" column="create_time" />
+        <result property="updateTime" column="update_time" />
+    </resultMap>
+
+    <select id="selectByCourseId" parameterType="long" resultMap="ChapterResultMap">
+        SELECT id, course_id, title, sort, create_time, update_time
+        FROM chapter
+        WHERE course_id = #{courseId}
+        ORDER BY sort ASC, id ASC
+    </select>
+
+    <select id="selectById" parameterType="long" resultMap="ChapterResultMap">
+        SELECT id, course_id, title, sort, create_time, update_time
+        FROM chapter
+        WHERE id = #{id}
+    </select>
+
+    <insert id="insert" parameterType="com.learning.platform.model.Chapter">
+        INSERT INTO chapter (
+            course_id,
+            title,
+            sort,
+            create_time,
+            update_time
+        ) VALUES (
+            #{courseId},
+            #{title},
+            #{sort},
+            #{createTime},
+            #{updateTime}
+        )
+    </insert>
+
+    <update id="update" parameterType="com.learning.platform.model.Chapter">
+        UPDATE chapter
+        SET title = #{title},
+            sort = #{sort},
+            update_time = #{updateTime}
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById" parameterType="long">
+        DELETE FROM chapter WHERE id = #{id}
+    </delete>
+
+</mapper>

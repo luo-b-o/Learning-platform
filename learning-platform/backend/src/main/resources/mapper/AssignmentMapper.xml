@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.learning.platform.mapper.AssignmentMapper">
+
+    <resultMap id="AssignmentResultMap" type="com.learning.platform.model.Assignment">
+        <id property="id" column="id" />
+        <result property="courseId" column="course_id" />
+        <result property="teacherId" column="teacher_id" />
+        <result property="title" column="title" />
+        <result property="content" column="content" />
+        <result property="startTime" column="start_time" />
+        <result property="endTime" column="end_time" />
+        <result property="createTime" column="create_time" />
+        <result property="updateTime" column="update_time" />
+    </resultMap>
+
+    <select id="selectById" parameterType="long" resultMap="AssignmentResultMap">
+        SELECT id, course_id, teacher_id, title, content, start_time, end_time, create_time, update_time
+        FROM assignment
+        WHERE id = #{id}
+    </select>
+
+    <select id="selectByTeacher" resultMap="AssignmentResultMap">
+        SELECT id, course_id, teacher_id, title, content, start_time, end_time, create_time, update_time
+        FROM assignment
+        WHERE teacher_id = #{teacherId}
+        <if test="courseId != null">
+            AND course_id = #{courseId}
+        </if>
+        ORDER BY create_time DESC
+    </select>
+
+    <insert id="insert" parameterType="com.learning.platform.model.Assignment">
+        INSERT INTO assignment (
+            course_id,
+            teacher_id,
+            title,
+            content,
+            start_time,
+            end_time,
+            create_time,
+            update_time
+        ) VALUES (
+            #{courseId},
+            #{teacherId},
+            #{title},
+            #{content},
+            #{startTime},
+            #{endTime},
+            #{createTime},
+            #{updateTime}
+        )
+    </insert>
+
+    <update id="update" parameterType="com.learning.platform.model.Assignment">
+        UPDATE assignment
+        SET
+            course_id = #{courseId},
+            title = #{title},
+            content = #{content},
+            start_time = #{startTime},
+            end_time = #{endTime},
+            update_time = #{updateTime}
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById" parameterType="long">
+        DELETE FROM assignment WHERE id = #{id}
+    </delete>
+
+</mapper>

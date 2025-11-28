@@ -1,0 +1,48 @@
+# 日志文件
+logs/
+*.log
+
+# Maven 构建输出
+target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+dependency-reduced-pom.xml
+
+# Node.js 相关
+node_modules/
+
+# 前端构建产物
+frontend/dist/
+frontend/build/
+
+# IDE 相关
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# 操作系统相关
+.DS_Store
+Thumbs.db
+
+# 编辑器备份文件
+*.bak
+
+# 数据库相关
+*.sql
+
+# 忽略特定的配置文件（如果包含敏感信息）
+application-*.properties
+!application.properties
+
+# 包含敏感信息的文件
+.env
+.env.local
+.env.*.local
+
+# 忽略上传的文件目录（根据需要调整）
+uploads/

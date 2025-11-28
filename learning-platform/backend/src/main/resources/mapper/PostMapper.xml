@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.learning.platform.mapper.PostMapper">
+
+    <resultMap id="PostResultMap" type="com.learning.platform.model.Post">
+        <id property="id" column="id" />
+        <result property="userId" column="user_id" />
+        <result property="title" column="title" />
+        <result property="content" column="content" />
+        <result property="type" column="type" />
+        <result property="courseId" column="course_id" />
+        <result property="sectionId" column="section_id" />
+        <result property="groupId" column="group_id" />
+        <result property="viewCount" column="view_count" />
+        <result property="commentCount" column="comment_count" />
+        <result property="likeCount" column="like_count" />
+        <result property="createTime" column="create_time" />
+        <result property="updateTime" column="update_time" />
+        <result property="status" column="status" />
+    </resultMap>
+
+    <insert id="insert" parameterType="com.learning.platform.model.Post" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO post
+        (user_id, title, content, type, course_id, section_id, group_id, view_count, comment_count, like_count, create_time, update_time, status)
+        VALUES
+        (#{userId}, #{title}, #{content}, #{type}, #{courseId}, #{sectionId}, #{groupId}, #{viewCount}, #{commentCount}, #{likeCount}, #{createTime}, #{updateTime}, #{status})
+    </insert>
+
+    <select id="selectById" resultMap="PostResultMap" parameterType="long">
+        SELECT * FROM post WHERE id = #{id}
+    </select>
+
+    <select id="selectByCondition" resultMap="PostResultMap">
+        SELECT *
+        FROM post
+        WHERE status = 1
+        <if test="type != null">
+            AND type = #{type}
+        </if>
+        <if test="courseId != null">
+            AND course_id = #{courseId}
+        </if>
+        <if test="sectionId != null">
+            AND section_id = #{sectionId}
+        </if>
+        <if test="groupId != null">
+            AND group_id = #{groupId}
+        </if>
+        ORDER BY create_time DESC
+    </select>
+
+</mapper>

@@ -1,0 +1,6 @@
+// NOTE: This file is only a placeholder to remind that CourseResourceMapper.xml
+// must define a deleteByCourseId(Long courseId) mapping:
+//
+// <delete id="deleteByCourseId" parameterType="long">
+//   DELETE FROM course_resource WHERE course_id = #{courseId}
+// </delete>

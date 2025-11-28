@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.learning.platform.mapper.CourseResourceMapper">
+
+    <resultMap id="CourseResourceResultMap" type="com.learning.platform.model.CourseResource">
+        <id property="id" column="id" />
+        <result property="courseId" column="course_id" />
+        <result property="chapterId" column="chapter_id" />
+        <result property="sectionId" column="section_id" />
+        <result property="name" column="name" />
+        <result property="fileUrl" column="file_url" />
+        <result property="fileType" column="file_type" />
+        <result property="size" column="size" />
+        <result property="uploadUserId" column="upload_user_id" />
+        <result property="createTime" column="create_time" />
+        <result property="updateTime" column="update_time" />
+        <result property="status" column="status" />
+    </resultMap>
+
+    <insert id="insert" parameterType="com.learning.platform.model.CourseResource" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO course_resource
+        (course_id, chapter_id, section_id, name, file_url, file_type, size, upload_user_id, create_time, update_time, status)
+        VALUES
+        (#{courseId}, #{chapterId}, #{sectionId}, #{name}, #{fileUrl}, #{fileType}, #{size}, #{uploadUserId}, #{createTime}, #{updateTime}, #{status})
+    </insert>
+
+    <delete id="deleteById" parameterType="long">
+        DELETE FROM course_resource WHERE id = #{id}
+    </delete>
+
+    <delete id="deleteByCourseId" parameterType="long">
+        DELETE FROM course_resource WHERE course_id = #{courseId}
+    </delete>
+
+    <select id="selectById" resultMap="CourseResourceResultMap" parameterType="long">
+        SELECT * FROM course_resource WHERE id = #{id}
+    </select>
+
+    <select id="selectByCondition" resultMap="CourseResourceResultMap">
+        SELECT *
+        FROM course_resource
+        WHERE course_id = #{courseId}
+        <if test="chapterId != null">
+            AND chapter_id = #{chapterId}
+        </if>
+        <if test="sectionId != null">
+            AND (section_id = #{sectionId} OR section_id IS NULL)
+        </if>
+        AND status = 1
+        ORDER BY create_time DESC
+    </select>
+
+</mapper>
